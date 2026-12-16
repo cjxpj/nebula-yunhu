@@ -1,0 +1,8 @@
+{
+  "title": "云湖",
+  "icon": "Robot",
+  "group": "设置",
+  "parent": "对接机器人",
+  "order": 5,
+  "page": "index.html"
+}
