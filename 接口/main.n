@@ -30,11 +30,15 @@ $引入 @/公共$
         msg::sandbox
     }
 如果尾
-体:$JSON设置 {} recvId %接收ID%$
-体.recvType:%接收类型%
-体.contentType:text
-内:$JSON设置 {} text %文本%$
-体.content:%内%
+内:@{
+    text:%文本%
+}
+体:@{
+    recvId:%接收ID%
+    recvType:%接收类型%
+    contentType::text
+    content:%内%
+}
 $调试日志 发送 %接收类型% %接收ID%$
 回:$访问POST https://chat-go.jwzhd.com/open-apis/v1/bot/send?token=%云湖.密钥% %体%$
 码:%回.code%
