@@ -1,0 +1,43 @@
+
+// 设置用户看板：<接收类型 group|user> <接收ID> <text|markdown|html> <内容> [群成员ID] [过期秒级时间戳]。
+[函数:云湖]设置看板 接收类型 接收ID 类型 内容 成员ID= 过期时间=
+体:@{
+    chatId::%接收ID%
+    chatType::%接收类型%
+    contentType::%类型%
+    content::%内容%
+}
+如果:%成员ID%!=
+    体.memberId::%成员ID%
+如果尾
+如果:%过期时间%!=
+    体.expireTime:%过期时间%
+如果尾
+$云湖.请求 POST /bot/board "%体%"$
+
+// 设置全局看板：<text|markdown|html> <内容> [过期秒级时间戳]。
+[函数:云湖]设置全局看板 类型 内容 过期时间=
+体:@{
+    contentType::%类型%
+    content::%内容%
+}
+如果:%过期时间%!=
+    体.expireTime:%过期时间%
+如果尾
+$云湖.请求 POST /bot/board-all "%体%"$
+
+// 取消用户看板：<接收类型 group|user> <接收ID> [群成员ID]。
+[函数:云湖]取消看板 接收类型 接收ID 成员ID=
+体:@{
+    chatId::%接收ID%
+    chatType::%接收类型%
+}
+如果:%成员ID%!=
+    体.memberId::%成员ID%
+如果尾
+$云湖.请求 POST /bot/board-dismiss "%体%"$
+
+// 取消全部看板。
+[函数:云湖]取消全部看板
+体:@{}
+$云湖.请求 POST /bot/board-all-dismiss "%体%"$

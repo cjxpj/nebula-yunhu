@@ -3,34 +3,36 @@
 <div class="orb b"></div>
 <div class="shell">
   <div class="topbar">
-    <label class="sw"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
+    <label class="nb-switch"><input id="open" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label>
   </div>
   <div class="board">
+    <div class="nb-hint">在云湖控制台机器人配置中，把消息订阅接口填为下方回调地址，把机器人 Token 填入「密钥」。</div>
     <div class="grid">
-      <div class="field">
+      <div class="nb-field">
         <label>词库</label>
         <div class="ctrl"><input id="dic" type="text" placeholder="private/bot/yunhu/dic.n"></div>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label>访问路径</label>
         <div class="ctrl"><input id="path" type="text" placeholder="yunhu-bot"></div>
+        <div class="nb-hint" id="routeHint">回调地址：POST /yunhu-bot（兼容 /yunhu）</div>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label>密钥</label>
         <div class="ctrl"><input id="secret" type="password" placeholder="xxx" autocomplete="off"></div>
       </div>
-      <div class="field">
+      <div class="nb-field">
         <label>调试打印</label>
-        <div class="ctrl"><label class="sw"><input id="debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div>
+        <div class="ctrl"><label class="nb-switch"><input id="debug" type="checkbox"><span class="track"><span class="thumb"></span><span class="txt t-on">启用</span><span class="txt t-off">关闭</span></span></label></div>
       </div>
     </div>
     <div class="actions">
-      <button id="sandbox" class="btn" type="button">沙箱测试</button>
-      <button id="save" class="btn primary" type="button">保存配置</button>
+      <button id="sandbox" class="nb-btn" type="button">沙箱测试</button>
+      <button id="save" class="nb-btn nb-btn-primary" type="button">保存配置</button>
     </div>
   </div>
 </div>
-<div id="toast" class="toast"></div>
+<div id="toast" class="nb-toast"></div>
 <script>
 (async function () {
   const nebula = await window.__nebulaReady
@@ -40,11 +42,16 @@
   function toast(msg, isErr) {
     const el = $('toast')
     el.textContent = msg
-    el.className = 'toast' + (isErr ? ' err' : '')
+    el.className = 'nb-toast' + (isErr ? ' err' : '')
     el.style.display = 'block'
     clearTimeout(toastTimer)
     toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
   }
+  function routeText(path) {
+    const p = String(path || '').trim().replace(/^\/+|\/+$/g, '') || 'yunhu'
+    return p === 'yunhu' ? '回调地址：POST /yunhu' : `回调地址：POST /${p}（兼容 /yunhu）`
+  }
+  $('path').addEventListener('input', () => { $('routeHint').textContent = routeText($('path').value) })
   async function load() {
     try {
       const data = await api({ type: 'get_yunhu' })
@@ -53,6 +60,7 @@
       $('path').value = data.path || 'yunhu-bot'
       $('secret').value = data.secret || ''
       $('debug').checked = Boolean(data.debug)
+      $('routeHint').textContent = routeText($('path').value)
     } catch (e) {
       toast('获取云湖配置失败：' + (e?.message || e), true)
     }

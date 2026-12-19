@@ -1,0 +1,113 @@
+
+// 机器人信息：GET /bot/info。
+[函数:云湖]机器人信息
+$云湖.请求 GET /bot/info$
+
+// 机器人所在群列表：<页码> <每页条数>。
+[函数:云湖]机器人群列表 页码=1 每页=20
+$云湖.请求 GET /bot/groups?page=%页码%&size=%每页%$
+
+// 群信息：<群ID>。
+[函数:云湖]群信息 群ID
+id:$URL编码 %群ID%$
+$云湖.请求 GET /group/info?groupId=%id%$
+
+// 群成员列表：<群ID> [页码] [每页条数]。
+[函数:云湖]群成员列表 群ID 页码=1 每页=20
+id:$URL编码 %群ID%$
+$云湖.请求 GET /group/members?groupId=%id%&page=%页码%&size=%每页%$
+
+// 用户禁言：<群ID> <用户ID> <禁言秒数>（0 解除，-1 永久）。
+[函数:云湖]禁言 群ID 用户ID 秒数
+体:@{
+    groupId::%群ID%
+    userId::%用户ID%
+    gag:%秒数%
+}
+$云湖.请求 POST /group/gag-member "%体%"$
+
+// 移除群成员：<群ID> <用户ID>。
+[函数:云湖]移出群 群ID 用户ID
+体:@{
+    groupId::%群ID%
+    userId::%用户ID%
+}
+$云湖.请求 POST /group/remove-member "%体%"$
+
+// 群内消息类型控制：<群ID> <类型串，逗号分隔，空串表示不限制>。
+[函数:云湖]群消息类型 群ID 类型串
+体:@{
+    groupId::%群ID%
+    type::%类型串%
+}
+$云湖.请求 POST /group/msg-type-limit "%体%"$
+
+// 创建群标签：<群ID> <标签> [颜色] [描述] [排序]。
+[函数:云湖]创建标签 群ID 标签 颜色= 描述= 排序=
+体:@{
+    groupId::%群ID%
+    tag::%标签%
+}
+如果:%颜色%!=
+    体.color::%颜色%
+如果尾
+如果:%描述%!=
+    体.desc::%描述%
+如果尾
+如果:%排序%!=
+    体.sort:%排序%
+如果尾
+$云湖.请求 POST /group/tag/create "%体%"$
+
+// 群标签列表：<群ID>。
+[函数:云湖]标签列表 群ID
+体:@{
+    groupId::%群ID%
+}
+$云湖.请求 POST /group/tag/list "%体%"$
+
+// 修改群标签：<群ID> <标签> [新标签] [颜色] [描述] [排序]。
+[函数:云湖]修改标签 群ID 标签 新标签= 颜色= 描述= 排序=
+体:@{
+    groupId::%群ID%
+    tag::%标签%
+}
+如果:%新标签%!=
+    体.newTag::%新标签%
+如果尾
+如果:%颜色%!=
+    体.color::%颜色%
+如果尾
+如果:%描述%!=
+    体.desc::%描述%
+如果尾
+如果:%排序%!=
+    体.sort:%排序%
+如果尾
+$云湖.请求 POST /group/tag/edit "%体%"$
+
+// 删除群标签：<群ID> <标签>。
+[函数:云湖]删除标签 群ID 标签
+体:@{
+    groupId::%群ID%
+    tag::%标签%
+}
+$云湖.请求 POST /group/tag/delete "%体%"$
+
+// 给用户添加标签：<群ID> <用户ID> <标签>。
+[函数:云湖]添加用户标签 群ID 用户ID 标签
+体:@{
+    groupId::%群ID%
+    userId::%用户ID%
+    tag::%标签%
+}
+$云湖.请求 POST /group/tag/user-relate "%体%"$
+
+// 给用户移除标签：<群ID> <用户ID> <标签>。
+[函数:云湖]移除用户标签 群ID 用户ID 标签
+体:@{
+    groupId::%群ID%
+    userId::%用户ID%
+    tag::%标签%
+}
+$云湖.请求 POST /group/tag/user-relate-cancel "%体%"$
