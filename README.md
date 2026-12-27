@@ -2,7 +2,7 @@
 
 HTTP 回调 → 事件分发 → 执行用户词库 → 回复；支持完整消息类型、群组管理与看板接口。
 
-- 版本：3.3.1
+- 版本：3.3.2
 - 适配版本：7（引擎词库 API 代次；不一致会提示更新库或引擎）
 - 地址：`github.com/cjxpj/nebula-yunhu`
 
@@ -196,7 +196,7 @@ $湖.发送Markdown group 群号 "**内容**" 按钮JSON$
 private/bot/yunhu/dic.n               # 默认用户词库（支持单文件或目录 dic/*.n）
 private/bot/yunhu/admin.txt            # 可选：管理员用户 ID 列表
 private/system/config/云湖.yaml        # 云湖库配置
-资源/云湖默认词库.n                    # 默认词库模板：词库文件夹不存在时自动释放
+资源/云湖默认词库.n                    # 默认词库模板：启用后、词库文件夹不存在时自动释放
 ```
 
 ## 子包 / 模块
