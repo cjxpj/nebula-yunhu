@@ -9,17 +9,17 @@ msg_id=文本:
 // 接口返回：接口响应或沙箱下的模拟返回。
 [JSON]接口返回
 code:0
-msg=?
+msg?
 
 // 面板成功响应：status=ok，可按需带 messages 字段。
 [JSON]面板成功
 status=文本:ok
-messages=?
+messages?
 
 // 面板错误响应：status=error，error 为错误文本。
 [JSON]面板错误
 status=文本:error
-error=?
+error?
 
 // 初始化：声明库模块状态（配置页在 管理面板/页面/index.html，由面板扫描 管理面板/页面/ 加入左侧菜单）。
 [f]初始化
